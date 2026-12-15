@@ -22,6 +22,13 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Lantern Alley — Spot the Shift: this entry hands in a three-scene
+// spot-the-difference game (Lantern Alley, Harbour Dawn, Alpine Tea Garden)
+// where each scene is painted twice and the player rings the quiet changes.
+const GAME_TITLE = 'Lantern Alley — Spot the Shift';
+const GAME_SCENES = ['Lantern Alley', 'Harbour Dawn', 'Alpine Tea Garden'] as const;
+console.log(`${GAME_TITLE}: packaging ${GAME_SCENES.length} scenes (${GAME_SCENES.join(', ')}) into ${out}`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
